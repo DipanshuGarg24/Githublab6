@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Git Lab Activities - Command Flows</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #121933;
+      --muted: #b8c2e0;
+      --text: #eef3ff;
+      --accent: #7cc4ff;
+      --accent2: #95f0c1;
+      --border: #2a3566;
+      --code: #0a0f1f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      background: linear-gradient(180deg, #0a1022 0%, #0f1730 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 60px;
+    }
+    h1, h2, h3 { line-height: 1.2; }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 2rem;
+    }
+    .lead {
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+    .grid {
+      display: grid;
+      gap: 22px;
+    }
+    .card {
+      background: rgba(18, 25, 51, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+    .tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: rgba(124, 196, 255, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(124, 196, 255, 0.25);
+      margin-bottom: 10px;
+    }
+    p, li { color: var(--muted); }
+    ul { margin-top: 8px; }
+    pre {
+      background: var(--code);
+      color: #f6f8ff;
+      padding: 16px;
+      border-radius: 14px;
+      overflow-x: auto;
+      border: 1px solid #243056;
+      font-size: 0.95rem;
+    }
+    code { font-family: "Cascadia Code", Consolas, monospace; }
+    .note {
+      border-left: 4px solid var(--accent2);
+      padding-left: 12px;
+      margin-top: 12px;
+    }
+    .subgrid {
+      display: grid;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .mini {
+      background: rgba(10, 15, 31, 0.55);
+      border: 1px solid #22315d;
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .footer {
+      margin-top: 28px;
+      color: #9fb0df;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Git Lab Activities - Command Flow</h1>
+    <p class="lead">Each activity below is independent. Run only the commands for the activity you are solving. The explanations are intentionally short and practical.</p>
+
+    <div class="grid">
+      <section class="card">
+        <div class="tag">Activity 1</div>
+        <h2>Add and Commit</h2>
+        <p>This activity is only about making <strong>3 commits in the correct order</strong>. First commit only <code>README.txt</code>, second commit only <code>add.h</code>, and third commit only <code>main.cpp</code>.</p>
+        <pre><code>cd scripts
+bash reset.sh
+cd ../working_directory
+
+git init
+
+git add README.txt
+git commit -m "Added README.txt"
+
+git add add.h
+git commit -m "Added add.h"
+
+git add main.cpp
+git commit -m "Added main.cpp"
+
+git log --oneline
+
+cd ../scripts
+bash submit.sh</code></pre>
+        <div class="note">
+          <p><strong>What to remember:</strong> do all git commands inside <code>working_directory</code>. Do not commit all files together in one shot.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="tag">Activity 2</div>
+        <h2>Branching</h2>
+        <p>This activity has two parts: first find the <strong>last correct commit</strong> for each target file, then create a branch from that commit and keep only that one file in the branch.</p>
+
+        <div class="subgrid">
+          <div class="mini">
+            <h3>Part A - Find the correct commit</h3>
+            <p>Use file-wise history to see where a file was added and later modified. If it was modified later, the last correct version is usually the commit just before that bad modification.</p>
+            <pre><code>cd scripts
+bash reset.sh
+cd ../working_directory/big_repo
+
+git log --oneline --all
+
+git log --oneline -- bfs.cpp
+git log --oneline -- binary_search.cpp
+git log --oneline -- dfs.cpp
+git log --oneline -- matrixmul.cpp
+git log --oneline -- sieve.cpp
+
+# Optional: compare two commits for one file
+git diff &lt;older_commit&gt; &lt;newer_commit&gt; -- bfs.cpp</code></pre>
+          </div>
+
+          <div class="mini">
+            <h3>Part B - Create each branch</h3>
+            <p>Replace the placeholders below with the commit IDs you found. Repeat the same pattern for all five files.</p>
+            <pre><code># bfs
+git checkout &lt;bfs_correct_commit&gt;
+git checkout -b correct_bfs
+rm -f README* main.cpp binary_search.cpp dfs.cpp matrixmul.cpp sieve.cpp
+git add -A
+git commit -m "Saved bfs.cpp"
+
+# binary_search
+git checkout master
+git checkout &lt;binary_search_correct_commit&gt;
+git checkout -b correct_binary_search
+rm -f README* main.cpp bfs.cpp dfs.cpp matrixmul.cpp sieve.cpp
+git add -A
+git commit -m "Saved binary_search.cpp"
+
+# dfs
+git checkout master
+git checkout &lt;dfs_correct_commit&gt;
+git checkout -b correct_dfs
+rm -f README* main.cpp bfs.cpp binary_search.cpp matrixmul.cpp sieve.cpp
+git add -A
+git commit -m "Saved dfs.cpp"
+
+# matrixmul
+git checkout master
+git checkout &lt;matrixmul_correct_commit&gt;
+git checkout -b correct_matrixmul
+rm -f README* main.cpp bfs.cpp binary_search.cpp dfs.cpp sieve.cpp
+git add -A
+git commit -m "Saved matrixmul.cpp"
+
+# sieve
+git checkout master
+git checkout &lt;sieve_correct_commit&gt;
+git checkout -b correct_sieve
+rm -f README* main.cpp bfs.cpp binary_search.cpp dfs.cpp matrixmul.cpp
+git add -A
+git commit -m "Saved sieve.cpp"
+
+# verify
+git branch
+
+git checkout correct_bfs && ls
+git checkout correct_binary_search && ls
+git checkout correct_dfs && ls
+git checkout correct_matrixmul && ls
+git checkout correct_sieve && ls
+
+cd ../scripts
+bash submit.sh</code></pre>
+          </div>
+        </div>
+
+        <div class="note">
+          <p><strong>What to remember:</strong> every <code>correct_*</code> branch should have exactly one new commit not in master, and that branch should contain only the matching file.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="tag">Activity 3</div>
+        <h2>Merging</h2>
+        <p>This activity is about merging <code>development</code> into <code>master</code> and resolving conflicts using the exact rules given in the question.</p>
+        <pre><code>cd scripts
+bash reset.sh
+cd ../merge_repo
+
+git checkout master
+git merge development
+
+# file_1.cpp - keep master version
+git checkout --ours file_1.cpp
+git add file_1.cpp
+
+# file_2.cpp - keep development version
+git checkout --theirs file_2.cpp
+git add file_2.cpp
+
+# file_3.cpp - combine both changes manually
+nano file_3.cpp
+# remove conflict markers and make valid C++ code
+git add file_3.cpp
+
+# file_4.cpp - split into two files
+git show HEAD:file_4.cpp &gt; file_4_master.cpp
+git show development:file_4.cpp &gt; file_4_development.cpp
+rm file_4.cpp
+git add -A
+
+# optional cleanup if any executable exists
+rm -f a.out *.out
+
+git add -A
+git commit -m "Merged development into master"
+
+ls
+cd ../scripts
+bash submit.sh</code></pre>
+        <div class="note">
+          <p><strong>What to remember:</strong> final latest commit on <code>master</code> should contain only these 5 files: <code>file_1.cpp</code>, <code>file_2.cpp</code>, <code>file_3.cpp</code>, <code>file_4_master.cpp</code>, <code>file_4_development.cpp</code>.</p>
+        </div>
+      </section>
+    </div>
+
+    <p class="footer">Tip: before submitting, always run <code>git status</code>, <code>git branch</code>, and <code>ls</code> once to make sure the repo matches the expected structure.</p>
+  </div>
+</body>
+</html>
